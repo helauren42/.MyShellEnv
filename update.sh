@@ -4,6 +4,18 @@ ERROR_REQUIRES_ARG="Error: requires an argument"
 
 # WELCOME
 
+# PACKAGE MANAGERS
+
+paci() {
+  sudo pacman -Sy $@ --noconfirm --needed
+}
+yayi() {
+  yay -Sy $@ --noconfirm --needed
+}
+parui() {
+  paru -Sy $@ --noconfirm --needed
+}
+
 # PATHS
 
 export PATH=$HOME/.local/bin:$PATH
@@ -41,77 +53,77 @@ alias grmc="git rm --cached"
 alias gitsubmoduleup="git submodule update --init --recursive"
 
 gt() {
-	if [ -z $1 ]; then
-		echo $ERROR_REQUIRES_ARG
-	else
-		ga . && gc "$1" && git push
-	fi
+  if [ -z $1 ]; then
+    echo $ERROR_REQUIRES_ARG
+  else
+    ga . && gc "$1" && git push
+  fi
 }
 
 # Command functions
 
 reindent() {
-	python3 $HOME/.MyShellEnv/scripts/reindent.py $@
+  python3 $HOME/.MyShellEnv/scripts/reindent.py $@
 }
 
 detach() {
-	$@ &
-	disown
+  $@ &
+  disown
 }
 
 drawio() {
-	outnull detach ~/.local/drawio.AppImage
+  outnull detach ~/.local/drawio.AppImage
 }
 recpp() {
-	clear && c++ *.cpp && ./a.out
+  clear && c++ *.cpp && ./a.out
 }
 
 basereactnodeproject() {
-	cp -r $HOME/.MyShellEnv/files/basereactnode/ ./basereactnode
+  cp -r $HOME/.MyShellEnv/files/basereactnode/ ./basereactnode
 }
 
 basegitignore() {
-	cp $HOME/.MyShellEnv/files/basegitignore ./.gitignore
+  cp $HOME/.MyShellEnv/files/basegitignore ./.gitignore
 }
 
 basemakefile() {
-	cp $HOME/.MyShellEnv/files/basemakefile ./Makefile
+  cp $HOME/.MyShellEnv/files/basemakefile ./Makefile
 }
 
 matchCss() {
-	python3 $HOME/.MyShellEnv/scripts/matchCss.py $@
+  python3 $HOME/.MyShellEnv/scripts/matchCss.py $@
 }
 
 filelinesep() {
-	python3 $HOME/.MyShellEnv/scripts/file_line_sep.py $@
+  python3 $HOME/.MyShellEnv/scripts/file_line_sep.py $@
 }
 
 builddojo() {
-	python3 $HOME/.MyShellEnv/scripts/build_dojo_dir.py $@
+  python3 $HOME/.MyShellEnv/scripts/build_dojo_dir.py $@
 }
 
 processgrep() {
-	ps aux | grep $@ | grep -v "grep"
+  ps aux | grep $@ | grep -v "grep"
 }
 
 i2pstart() {
-	$HOME/.MyShellEnv/scripts/i2p_start.sh
+  $HOME/.MyShellEnv/scripts/i2p_start.sh
 }
 
 stderrnull() {
-	"$@" 2>/dev/null
+  "$@" 2>/dev/null
 }
 
 stdoutnull() {
-	"$@" 1>/dev/null
+  "$@" 1>/dev/null
 }
 
 outnull() {
-	"$@" 2>/dev/null 1>/dev/null
+  "$@" 2>/dev/null 1>/dev/null
 }
 
 touchx() {
-	touch "$@" && chmod u+x "$@"
+  touch "$@" && chmod u+x "$@"
 }
 
 # alias
@@ -133,11 +145,21 @@ alias sobash="source ~/.bashrc"
 
 alias nv="nvim"
 
+cd() {
+  if echo "$1" | grep -q '^[.]\+$'; then
+    local n=${#1}
+    local up=""
+    for ((i = 1; i < n; i++)); do up+="../"; done
+    builtin cd "$up"
+  else
+    builtin cd "$@"
+  fi
+}
 alias ..="cd .."
-alias ...="cd ../.."
-alias ....="cd ../../.."
-alias .....="cd ../../../.."
-alias ......="cd ../../../../.."
+alias ...="cd ..."
+alias ....="cd ...."
+alias .....="cd ....."
+alias ......="cd ......"
 
 # arch
 
@@ -147,14 +169,14 @@ alias autoremove="sudo pacman -Rns $(pacman -Qtdq)"
 
 alias getsshvps="source ~/.MyShellEnv/.hidden/getsshvps.sh"
 
-ssh_cs() {
-	eval "$(ssh-agent -s)"
-	ssh-add -D
-	ssh-add ~/.ssh/id_ed25519_climate_solutions
+ssh_work() {
+  eval "$(ssh-agent -s)"
+  ssh-add -D
+  ssh-add ~/.ssh/id_ed25519_climate_solutions_work
 }
 
-ssh_42() {
-	eval "$(ssh-agent -s)"
-	ssh-add -D
-	ssh-add ~/.ssh/id_ed25519
+ssh_home() {
+  eval "$(ssh-agent -s)"
+  ssh-add -D
+  ssh-add ~/.ssh/id_ed25519_home
 }
