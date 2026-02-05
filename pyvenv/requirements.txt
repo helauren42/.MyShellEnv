@@ -150,6 +150,9 @@ ariadne
 dotenv
 httpx
 psycopg[binary]
+psycopg_pool
+asyncpg
 bcrypt
 tb_rest_client
 redis[hiredis]
+hiero_sdk_python

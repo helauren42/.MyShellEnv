@@ -21,6 +21,7 @@ parui() {
 export PATH=$HOME/.local/bin:$PATH
 export PATH="$PATH:~/Qt/Tools/QtCreator/bin"
 export PATH=$PATH:$HOME/.local/opt/go/bin
+export PATH=$PATH:$(go env GOPATH)/bin
 
 export ANDROID_HOME=$HOME/Android/Sdk
 export PATH=$ANDROID_HOME/platform-tools:$PATH
@@ -172,7 +173,7 @@ alias getsshvps="source ~/.MyShellEnv/.hidden/getsshvps.sh"
 ssh_work() {
   eval "$(ssh-agent -s)"
   ssh-add -D
-  ssh-add ~/.ssh/id_ed25519_climate_solutions_work
+  ssh-add ~/.ssh/id_ed25519_work
 }
 
 ssh_home() {
