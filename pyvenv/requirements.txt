@@ -153,3 +153,6 @@ psycopg[binary]
 bcrypt
 tb_rest_client
 redis[hiredis]
+psycopg_pool
+asyncpg
+chess

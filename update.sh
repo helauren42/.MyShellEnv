@@ -30,11 +30,7 @@ export PATH=$PATH:$ANDROID_SDK_ROOT/emulator:$ANDROID_SDK_ROOT/platform-tools
 # ENV
 
 export EDITOR=nvim
-
-# docker
-
-alias dock_prune="docker system prune -a"
-alias dock_stop="docker stop $(docker ps -q)"
+export VISUAL=nvim
 
 # github
 
@@ -56,7 +52,7 @@ gt() {
   if [ -z $1 ]; then
     echo $ERROR_REQUIRES_ARG
   else
-    ga . && gc "$1" && git push
+    ga . && gc "$1" && gp
   fi
 }
 
@@ -155,6 +151,7 @@ cd() {
     builtin cd "$@"
   fi
 }
+
 alias ..="cd .."
 alias ...="cd ..."
 alias ....="cd ...."
