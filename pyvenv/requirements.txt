@@ -156,3 +156,4 @@ bcrypt
 tb_rest_client
 redis[hiredis]
 hiero_sdk_python
+chess
