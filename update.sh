@@ -20,7 +20,9 @@ parui() {
 
 export PATH=$HOME/.local/bin:$PATH
 export PATH="$PATH:~/Qt/Tools/QtCreator/bin"
+export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
 export PATH=$PATH:$HOME/.local/opt/go/bin
+export PATH=$PATH:$(go env GOPATH)/bin
 
 export ANDROID_HOME=$HOME/Android/Sdk
 export PATH=$ANDROID_HOME/platform-tools:$PATH
@@ -41,6 +43,7 @@ alias gs="git status"
 alias ga="git add"
 alias gc="git commit -m"
 alias gp='GIT_SSH_COMMAND="ssh -4" git push'
+alias git4='GIT_SSH_COMMAND="ssh -4 -o ConnectTimeout=10"'
 
 alias gca="git commit --amend"
 
@@ -176,4 +179,8 @@ ssh_home() {
   eval "$(ssh-agent -s)"
   ssh-add -D
   ssh-add ~/.ssh/id_ed25519_home
+}
+
+screen_share() {
+  dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=mango
 }
