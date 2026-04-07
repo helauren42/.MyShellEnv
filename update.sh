@@ -172,7 +172,7 @@ alias getsshvps="source ~/.MyShellEnv/.hidden/getsshvps.sh"
 ssh_work() {
   eval "$(ssh-agent -s)"
   ssh-add -D
-  ssh-add ~/.ssh/id_ed25519_climate_solutions_work
+  ssh-add ~/.ssh/id_ed25519_work
 }
 
 ssh_home() {
