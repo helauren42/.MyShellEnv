@@ -161,7 +161,7 @@ alias ......="cd ......"
 
 # arch
 
-alias autoremove="sudo pacman -Rns $(pacman -Qtdq)"
+alias autoremove='sudo pacman -Rns $(pacman -Qtdq)'
 
 # current
 
