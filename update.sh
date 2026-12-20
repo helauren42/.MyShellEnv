@@ -43,11 +43,17 @@ alias ga="git add"
 alias gc="git commit -m"
 alias gp='GIT_SSH_COMMAND="ssh -4" git push'
 
+alias gb="git branch"
+
 alias gca="git commit --amend"
 
 alias grmc="git rm --cached"
 
 alias gitsubmoduleup="git submodule update --init --recursive"
+
+alias sw="git switch"
+alias pull="git pull origin"
+alias pullma="git pull origin main"
 
 gt() {
   if [ -z $1 ]; then
