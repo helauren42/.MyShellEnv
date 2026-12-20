@@ -20,8 +20,10 @@ parui() {
 
 export PATH=$HOME/.local/bin:$PATH
 export PATH="$PATH:~/Qt/Tools/QtCreator/bin"
+export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
 export PATH=$PATH:$HOME/.local/opt/go/bin
 export PATH=$PATH:$(go env GOPATH)/bin
+export PATH=$PATH:~/go/bin
 
 export ANDROID_HOME=$HOME/Android/Sdk
 export PATH=$ANDROID_HOME/platform-tools:$PATH
@@ -42,12 +44,16 @@ alias gs="git status"
 alias ga="git add"
 alias gc="git commit -m"
 alias gp='GIT_SSH_COMMAND="ssh -4" git push'
+alias git4='GIT_SSH_COMMAND="ssh -4 -o ConnectTimeout=10"'
+alias sw="git switch"
+alias pull="git pull origin"
+alias pullmas="git pull origin master"
 
 alias gb="git branch"
 
 alias gca="git commit --amend"
 
-alias grmc="git rm --cached"
+alias grmc="git rm -r --cached"
 
 alias gitsubmoduleup="git submodule update --init --recursive"
 
@@ -77,6 +83,7 @@ detach() {
 drawio() {
   outnull detach ~/.local/drawio.AppImage
 }
+
 recpp() {
   clear && c++ *.cpp && ./a.out
 }
@@ -129,10 +136,10 @@ touchx() {
   touch "$@" && chmod u+x "$@"
 }
 
-# alias
+# Alias
 
+## Python
 alias mypyvenv="source ~/.MyShellEnv/pyvenv/venv/bin/activate"
-
 alias p="python3"
 alias pymvenv="python3 -m venv venv"
 alias pyvenv="source venv/bin/activate"
@@ -144,7 +151,6 @@ alias Obsidian="nohup ~/.local/bin/Obsidian-1.8.7.AppImage &"
 alias Joplin="nohup ~/.local/bin/Joplin-3.2.12.AppImage &"
 
 alias sozsh="source ~/.zshrc"
-alias sobash="source ~/.bashrc"
 
 alias nv="nvim"
 
@@ -167,20 +173,19 @@ alias ......="cd ......"
 
 # arch
 
-alias autoremove='sudo pacman -Rns $(pacman -Qtdq)'
+alias autoremove="sudo pacman -Rns $(pacman -Qtdq)"
+alias pac="sudo pacman -Sy"
 
 # current
 
 alias getsshvps="source ~/.MyShellEnv/.hidden/getsshvps.sh"
 
-ssh_work() {
-  eval "$(ssh-agent -s)"
-  ssh-add -D
-  ssh-add ~/.ssh/id_ed25519_work
+screen_share() {
+  dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=mango
 }
 
-ssh_home() {
-  eval "$(ssh-agent -s)"
-  ssh-add -D
-  ssh-add ~/.ssh/id_ed25519_home
-}
+alias darkmode="gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'"
+
+alias lightmode="gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'"
+
+alias updateMirros="sudo reflector --country France,Germany,Netherlands --protocol https --latest 10 --sort rate --save /etc/pacman.d/mirrorlist"
